@@ -81,8 +81,9 @@ def run_pipeline(signal_type):
     
     signal_generators = {
         1: ("perfect_wave_generator.py", "Perfect 50Hz Signal"),
-        2: ("near_perfect_wave_generator.py", "Near-Perfect 50Hz Signal"), 
-        3: ("wave_gen.py", "Realistic 50Hz Signal")
+        2: ("near_perfect_wave_generator.py", "Near-Perfect 50Hz Signal"),
+        3: ("pure_harmonic_wave_generator.py", "Pure 3rd Harmonic Signal"),
+        4: ("wave_gen.py", "Realistic 50Hz Signal")
     }
     
     if signal_type not in signal_generators:
@@ -171,12 +172,17 @@ def show_menu():
     print("   - 2% noise, ±0.05Hz drift, phase jitter")
     print("   - Expected result: 5-20 µs prediction error")
     print()
-    print("3. Realistic Signal")
+    print("3. Pure 3rd Harmonic Signal")
+    print("   - Perfect 50Hz with ONLY 3rd harmonic (150Hz)")
+    print("   - 10% harmonic amplitude, no noise, no drift")
+    print("   - Expected result: 10-30 µs prediction error")
+    print()
+    print("4. Realistic Signal")
     print("   - Industrial conditions with disturbances")
-    print("   - Voltage drops, harmonics, noise")
+    print("   - Voltage drops, harmonics, noise, drift")
     print("   - Expected result: 50-100 µs prediction error")
     print()
-    print("4. Clean Directory Only")
+    print("5. Clean Directory Only")
     print("   - Remove all generated files")
     print("   - Reset for fresh analysis")
     print()
@@ -194,19 +200,19 @@ def main():
         show_menu()
         
         try:
-            choice = input("Enter your choice (0-4): ").strip()
+            choice = input("Enter your choice (0-5): ").strip()
             
             if choice == '0':
                 print("\nGoodbye!")
                 break
                 
-            elif choice == '4':
+            elif choice == '5':
                 print()
                 clean_directory()
                 input("Press Enter to continue...")
                 continue
                 
-            elif choice in ['1', '2', '3']:
+            elif choice in ['1', '2', '3', '4']:
                 signal_type = int(choice)
                 print()
                 
@@ -233,7 +239,7 @@ def main():
             print(f"\n\nInterrupted by user. Goodbye!")
             break
         except ValueError:
-            print(f"\nPlease enter a number (0-4)")
+            print(f"\nPlease enter a number (0-5)")
             input("Press Enter to continue...")
         except Exception as e:
             print(f"\nUnexpected error: {e}")
